@@ -1,0 +1,11 @@
+const hdr=document.querySelector('.hdr'),nav=document.querySelector('.nav'),mb=document.querySelector('.menu-btn');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>60&&!nav.classList.contains('open'));
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const close=()=>{nav.classList.remove('open');mb.textContent='Explore';document.body.style.overflow='';onScroll()};
+mb.addEventListener('click',()=>{if(nav.classList.contains('open'))return close();nav.classList.add('open');mb.textContent='Close';document.body.style.overflow='hidden';hdr.classList.remove('solid')});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>i.style.display='none'));
+const m=document.querySelector('.marq div');if(m)m.innerHTML+=m.innerHTML;
+const t=document.querySelector(`[data-day="${new Date().getDay()}"]`);if(t)t.classList.add('today');
